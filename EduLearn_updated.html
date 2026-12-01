@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14213d">
+<title>EduLearn</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--light:#f3f6fc;--ink:#1f2937;--green:#16834a;--red:#c62828}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800}.brand span{color:#f6c453}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:0;background:#263b62;color:white;padding:10px 13px;border-radius:9px;cursor:pointer;font-weight:600}nav button.active,nav button:hover{background:var(--blue)}
+main{max-width:1050px;margin:25px auto;padding:0 16px}.panel,.card{background:white;border-radius:14px;padding:20px;margin-bottom:17px;box-shadow:0 3px 14px #14213d12}
+h1,h2,h3{color:var(--navy)}.muted{color:#64748b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card h3{margin-top:0}.btn{border:0;background:var(--blue);color:white;padding:11px 16px;border-radius:9px;cursor:pointer;font-weight:700}.btn.secondary{background:#475569}.btn.danger{background:#b42318}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;margin:6px 0 14px}textarea{min-height:145px;resize:vertical}
+label{font-weight:700;display:block}.question{border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:14px 0}.option{display:flex;gap:9px;align-items:flex-start;margin:9px 0;font-weight:400}.option input{width:auto;margin:3px 0}
+.badge{display:inline-block;padding:4px 9px;border-radius:20px;background:#e8efff;color:#1d4ed8;font-size:12px;font-weight:700}
+.notice{padding:12px;border-radius:9px;background:#eff6ff;margin:12px 0}.success{background:#eaf8ef;color:#166534}.warning{background:#fff7e6;color:#854d0e}
+.hidden{display:none!important}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.answer-review{white-space:pre-wrap;background:#f8fafc;padding:12px;border-radius:8px;margin-top:8px}
+footer{text-align:center;color:#64748b;padding:25px}
+@media(max-width:560px){header{align-items:flex-start}.brand{width:100%}nav button{padding:9px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🎓 Edu<span>Learn</span></div>
+  <nav>
+    <button class="active" data-page="home">🏠 Home</button>
+    <button data-page="live">🔴 Live</button>
+    <button data-page="recordings">🎥 Recordings</button>
+    <button data-page="tests">📝 Tests</button>
+    <button data-page="admin">⚙️ Admin</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="page">
+  <div class="panel">
+    <h1>Welcome to EduLearn!</h1>
+    <p>Learn, practise and check your progress in one place.</p>
+    <div class="grid">
+      <div class="card"><h3>🔴 Live Classes</h3><p class="muted">Join your scheduled online classes.</p><button class="btn" onclick="showPage('live')">Open Live</button></div>
+      <div class="card"><h3>🎥 Recordings</h3><p class="muted">Watch lessons whenever you need.</p><button class="btn" onclick="showPage('recordings')">View Recordings</button></div>
+      <div class="card"><h3>📝 Tests</h3><p class="muted">Attempt MCQ and written-answer tests.</p><button class="btn" onclick="showPage('tests')">Start Tests</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="live" class="page hidden">
+  <div class="panel"><h1>🔴 Live Classes</h1><p class="muted">Replace the sample links with your teacher's actual class links in the Admin section or code.</p>
+    <div class="card"><h3>Class 10 – Mathematics</h3><p>Sample class link. Ask your teacher for the correct link.</p><a class="btn" href="https://meet.google.com/" target="_blank" rel="noopener">Join Class</a></div>
+    <div class="card"><h3>Class 10 – Science</h3><p>Sample class link. Ask your teacher for the correct link.</p><a class="btn" href="https://meet.google.com/" target="_blank" rel="noopener">Join Class</a></div>
+  </div>
+</section>
+
+<section id="recordings" class="page hidden">
+  <div class="panel"><h1>🎥 Recordings</h1><p class="muted">Add your lesson video links in this section.</p>
+    <div class="card"><h3>Mathematics – Revision</h3><a href="https://www.youtube.com/" target="_blank" rel="noopener">Open video site</a></div>
+    <div class="card"><h3>Science – Revision</h3><a href="https://www.youtube.com/" target="_blank" rel="noopener">Open video site</a></div>
+  </div>
+</section>
+
+<section id="tests" class="page hidden">
+  <div class="panel">
+    <h1>📝 Tests</h1>
+    <p class="muted">Choose a test. Written answers are saved on this device and can be checked by a teacher in Admin.</p>
+    <div id="testList" class="grid"></div>
+  </div>
+  <div id="testArea" class="panel hidden"></div>
+</section>
+
+<section id="admin" class="page hidden">
+  <div class="panel">
+    <h1>⚙️ Admin Dashboard</h1>
+    <div class="notice warning"><b>Demo privacy note:</b> This version stores tests and answers in this browser only. It has no secure teacher login or online database. Anyone using this device can open Admin. Do not use it for confidential student information.</div>
+    <label for="adminPin">Demo admin PIN</label><input id="adminPin" type="password" placeholder="Enter PIN (default: 1234)">
+    <button class="btn" onclick="unlockAdmin()">Unlock Admin</button>
+    <div id="adminTools" class="hidden">
+      <hr>
+      <h2>Add a question</h2>
+      <label>Test</label><select id="qTest"></select>
+      <label>Question type</label><select id="qType" onchange="toggleOptionFields()"><option value="written">Written answer (short or long)</option><option value="mcq">Multiple choice (MCQ)</option></select>
+      <label>Question</label><textarea id="qText" placeholder="Type your question here"></textarea>
+      <label>Marks</label><input id="qMarks" type="number" min="1" value="3">
+      <div id="optionFields" class="hidden">
+        <label>Option 1</label><input id="opt0">
+        <label>Option 2</label><input id="opt1">
+        <label>Option 3</label><input id="opt2">
+        <label>Option 4</label><input id="opt3">
+        <label>Correct option number (1–4)</label><input id="correctOption" type="number" min="1" max="4" value="1">
+      </div>
+      <label>Model answer / marking guide (used by teacher)</label><textarea id="qGuide" placeholder="Write key points or the correct answer for checking."></textarea>
+      <button class="btn" onclick="addQuestion()">Add Question</button>
+      <h2 style="margin-top:28px">Manage questions</h2><div id="questionManager"></div>
+      <h2 style="margin-top:28px">Student submissions</h2><div id="submissionManager"></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>EduLearn • Learn at your own pace</footer>
+<script>
+const STORAGE_KEY='edulearn_v2_data';
+const defaultData={
+ tests:[
+  {id:'math',name:'Class 10 Mathematics',questions:[
+   {id:'m1',type:'mcq',text:'If sin 30° = ?',marks:1,options:['0','1/2','√3/2','1'],correct:1,guide:'1/2'},
+   {id:'m2',type:'written',text:'State the quadratic formula and explain what each symbol represents.',marks:3,guide:'For ax² + bx + c = 0, x = [-b ± √(b² − 4ac)] / 2a. a, b and c are coefficients, with a ≠ 0.'},
+   {id:'m3',type:'written',text:'Find the area of a circle of radius 7 cm. Show your working.',marks:3,guide:'Area = πr² = 22/7 × 7 × 7 = 154 cm².'}
+  ]},
+  {id:'science',name:'Class 10 Science',questions:[
+   {id:'s1',type:'mcq',text:'Which gas is released during photosynthesis?',marks:1,options:['Nitrogen','Oxygen','Carbon dioxide','Hydrogen'],correct:1,guide:'Oxygen'},
+   {id:'s2',type:'written',text:'Explain the process of photosynthesis.',marks:3,guide:'Plants use chlorophyll and sunlight to convert carbon dioxide and water into glucose, releasing oxygen.'},
+   {id:'s3',type:'written',text:'Write five differences between metals and non-metals.',marks:5,guide:'Compare lustre, malleability, ductility, conductivity and sonority. Mention common exceptions where relevant.'}
+  ]}
+ ],
+ submissions:[]
+};
+let data=loadData(), activeTest=null;
+function loadData(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||structuredClone(defaultData)}catch(e){return JSON.parse(JSON.stringify(defaultData))}}
+function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='tests')renderTests();if(id==='admin'){}window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function getSubmission(testId){return data.submissions.find(s=>s.testId===testId)}
+function renderTests(){
+ const list=document.getElementById('testList');list.innerHTML='';
+ data.tests.forEach(t=>{const sub=getSubmission(t.id);const div=document.createElement('div');div.className='card';div.innerHTML=`<h3>${escapeHtml(t.name)}</h3><p>${t.questions.length} questions</p><span class="badge">${sub?'Submitted':'Not attempted'}</span><p><button class="btn" ${sub?'disabled':''} onclick="startTest('${t.id}')">${sub?'Already Submitted':'Start Test'}</button></p>`;list.appendChild(div)});
+}
+function startTest(testId){
+ activeTest=data.tests.find(t=>t.id===testId);if(!activeTest)return;
+ const old=getSubmission(testId), area=document.getElementById('testArea');area.classList.remove('hidden');
+ if(old){renderReview(activeTest,old);area.scrollIntoView({behavior:'smooth'});return}
+ let out=`<h2>${escapeHtml(activeTest.name)}</h2><form id="answerForm">`;
+ activeTest.questions.forEach((q,i)=>{
+  out+=`<div class="question"><h3>Q${i+1}. ${escapeHtml(q.text)} <span class="badge">${q.marks} mark${q.marks===1?'':'s'}</span></h3>`;
+  if(q.type==='mcq'){q.options.forEach((o,j)=>out+=`<label class="option"><input type="radio" name="${q.id}" value="${j}" required> ${escapeHtml(o)}</label>`)}
+  else out+=`<textarea name="${q.id}" placeholder="Type your answer here..." required></textarea>`;
+  out+='</div>';
+ });
+ out+=`<button class="btn" type="submit">Submit Test</button></form><p class="muted">Check your answers before submitting. You cannot submit this test again in this browser after submission.</p>`;
+ area.innerHTML=out;document.getElementById('answerForm').addEventListener('submit',submitTest);area.scrollIntoView({behavior:'smooth'});
+}
+function submitTest(e){
+ e.preventDefault();if(!activeTest)return;
+ if(getSubmission(activeTest.id)){alert('This test has already been submitted.');return}
+ const form=new FormData(e.target), answers={};let autoScore=0,autoTotal=0;
+ activeTest.questions.forEach(q=>{
+  if(q.type==='mcq'){const v=Number(form.get(q.id));answers[q.id]=v;autoTotal+=q.marks;if(v===q.correct)autoScore+=q.marks}
+  else answers[q.id]=String(form.get(q.id)||'').trim();
+ });
+ const sub={id:'sub_'+Date.now(),testId:activeTest.id,submittedAt:new Date().toLocaleString(),answers,autoScore,autoTotal,grades:{},teacherChecked:false};
+ data.submissions.push(sub);saveData();renderReview(activeTest,sub);renderTests();
+}
+function renderReview(test,sub){
+ let score=0,max=0,allGraded=true;
+ let out=`<h2>Submission: ${escapeHtml(test.name)}</h2><div class="notice success">Your answers have been saved on this device.</div><p><b>Submitted:</b> ${escapeHtml(sub.submittedAt)}</p>`;
+ test.questions.forEach((q,i)=>{
+  max+=q.marks;let a=sub.answers[q.id];out+=`<div class="question"><h3>Q${i+1}. ${escapeHtml(q.text)} (${q.marks} marks)</h3>`;
+  if(q.type==='mcq'){const correct=a===q.correct;score+=correct?q.marks:0;out+=`<p>Your answer: <b>${escapeHtml(q.options[a]??'No answer')}</b></p><p>Correct answer: <b>${escapeHtml(q.options[q.correct])}</b></p><p>${correct?'✅ Correct':'❌ Incorrect'}</p>`}
+  else{const grade=sub.grades[q.id];out+=`<div class="answer-review">${escapeHtml(a||'No answer')}</div><p><b>Model answer / marking guide:</b> ${escapeHtml(q.guide||'Teacher will review this answer.')}</p>`;if(grade!==undefined){score+=Number(grade);out+=`<p><b>Teacher marks:</b> ${grade}/${q.marks}</p>`}else{allGraded=false;out+='<p class="badge">Awaiting teacher evaluation</p>'}}
+  out+='</div>';
+ });
+ out+=`<h3>MCQ score: ${sub.autoScore}/${sub.autoTotal}</h3>`;
+ if(allGraded&&test.questions.some(q=>q.type==='written'))out+=`<div class="notice success"><b>Final score: ${score}/${max}</b></div>`;
+ else if(test.questions.some(q=>q.type==='written'))out+='<div class="notice warning">Your written answers will receive marks after your teacher checks them.</div>';
+ document.getElementById('testArea').innerHTML=out;
+}
+function unlockAdmin(){if(document.getElementById('adminPin').value!=='1234'){alert('Incorrect demo PIN.');return}document.getElementById('adminTools').classList.remove('hidden');renderAdmin(); }
+function toggleOptionFields(){document.getElementById('optionFields').classList.toggle('hidden',document.getElementById('qType').value!=='mcq')}
+function renderAdmin(){
+ const sel=document.getElementById('qTest');sel.innerHTML=data.tests.map(t=>`<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+ const qm=document.getElementById('questionManager');qm.innerHTML='';
+ data.tests.forEach(t=>{const wrap=document.createElement('div');wrap.className='card';wrap.innerHTML=`<h3>${escapeHtml(t.name)}</h3>`;t.questions.forEach((q,i)=>{const p=document.createElement('p');p.textContent=`${i+1}. [${q.type}, ${q.marks} marks] ${q.text}`;const b=document.createElement('button');b.className='btn danger';b.textContent='Delete';b.onclick=()=>{if(confirm('Delete this question?')){t.questions=t.questions.filter(x=>x.id!==q.id);saveData();renderAdmin()}};p.appendChild(document.createTextNode(' '));p.appendChild(b);wrap.appendChild(p)});qm.appendChild(wrap)});
+ const sm=document.getElementById('submissionManager');sm.innerHTML='';
+ if(!data.submissions.length){sm.textContent='No student submissions yet.';return}
+ data.submissions.forEach(sub=>{
+  const t=data.tests.find(x=>x.id===sub.testId);if(!t)return;
+  const box=document.createElement('div');box.className='card';box.innerHTML=`<h3>${escapeHtml(t.name)}</h3><p>Submitted: ${escapeHtml(sub.submittedAt)} | MCQ: ${sub.autoScore}/${sub.autoTotal}</p>`;
+  t.questions.filter(q=>q.type==='written').forEach(q=>{
+   const wrap=document.createElement('div');wrap.className='question';
+   const title=document.createElement('b');title.textContent=q.text;wrap.appendChild(title);
+   const ans=document.createElement('div');ans.className='answer-review';ans.textContent=sub.answers[q.id]||'No answer';wrap.appendChild(ans);
+   const guide=document.createElement('p');guide.textContent='Marking guide: '+(q.guide||'Not provided');wrap.appendChild(guide);
+   const label=document.createElement('label');label.textContent=`Award marks (0–${q.marks})`;wrap.appendChild(label);
+   const inp=document.createElement('input');inp.type='number';inp.min='0';inp.max=String(q.marks);inp.value=sub.grades[q.id]??'';wrap.appendChild(inp);
+   const save=document.createElement('button');save.className='btn';save.textContent='Save marks';save.onclick=()=>{const v=Number(inp.value);if(inp.value===''||v<0||v>q.marks){alert('Enter marks between 0 and '+q.marks);return}sub.grades[q.id]=v;saveData();renderAdmin();alert('Marks saved.')};wrap.appendChild(save);box.appendChild(wrap);
+  });
+  sm.appendChild(box);
+ });
+}
+function addQuestion(){
+ const test=data.tests.find(t=>t.id===document.getElementById('qTest').value),type=document.getElementById('qType').value,textValue=document.getElementById('qText').value.trim(),marks=Number(document.getElementById('qMarks').value),guide=document.getElementById('qGuide').value.trim();
+ if(!test||!textValue||!Number.isInteger(marks)||marks<1){alert('Enter a question and valid marks.');return}
+ const q={id:'q_'+Date.now(),type,text:textValue,marks,guide};
+ if(type==='mcq'){q.options=[0,1,2,3].map(i=>document.getElementById('opt'+i).value.trim());q.correct=Number(document.getElementById('correctOption').value)-1;if(q.options.some(x=>!x)||q.correct<0||q.correct>3){alert('Fill all four options and choose the correct option number.');return}}
+ test.questions.push(q);saveData();document.getElementById('qText').value='';document.getElementById('qGuide').value='';[0,1,2,3].forEach(i=>document.getElementById('opt'+i).value='');renderAdmin();alert('Question added successfully.');
+}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderTests();
+</script>
+</body>
+</html>
