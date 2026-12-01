@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EduLearn - Online Learning</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #222;
+}
+
+/* HEADER */
+
+header {
+    background: #172554;
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: white;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px;
+    box-shadow: 0 3px 10px #ddd;
+    flex-wrap: wrap;
+}
+
+nav button {
+    border: none;
+    background: #f1f5f9;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button:hover,
+nav button.active {
+    background: #2563eb;
+    color: white;
+}
+
+/* MAIN CONTENT */
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.welcome {
+    background: linear-gradient(120deg,#2563eb,#7c3aed);
+    color: white;
+    padding: 35px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    margin-bottom: 10px;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px #ddd;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin: 12px 0;
+}
+
+.card p {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.icon {
+    font-size: 35px;
+}
+
+.btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+.live {
+    color: red;
+    font-weight: bold;
+}
+
+/* VIDEO */
+
+video {
+    width: 100%;
+    border-radius: 10px;
+    margin: 12px 0;
+}
+
+/* TEST */
+
+.question {
+    margin: 20px 0;
+}
+
+.question label {
+    display: block;
+    margin: 10px 0;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #172554;
+    color: white;
+    margin-top: 50px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px;
+    }
+
+    nav {
+        gap: 8px;
+    }
+
+    nav button {
+        padding: 10px 12px;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Edu<span>Learn</span> 🎓</div>
+    <div>Student Portal</div>
+</header>
+
+<nav>
+
+    <button class="active" onclick="showPage('home',this)">
+        🏠 Home
+    </button>
+
+    <button onclick="showPage('live',this)">
+        🔴 Live
+    </button>
+
+    <button onclick="showPage('recordings',this)">
+        🎥 Recordings
+    </button>
+
+    <button onclick="showPage('tests',this)">
+        📝 Tests
+    </button>
+
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+
+<section id="home">
+
+    <div class="welcome">
+        <h1>Welcome to EduLearn! 👋</h1>
+        <p>Your learning journey starts here.</p>
+        <br>
+        <p>Attend live classes, watch recordings
+        and test your knowledge.</p>
+    </div>
+
+    <h2 class="section-title">Explore Learning</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🔴</div>
+            <h3>Live Classes</h3>
+            <p>Attend your ongoing classes.</p>
+            <button class="btn"
+            onclick="showPage('live')">Explore</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎥</div>
+            <h3>Recordings</h3>
+            <p>Watch recorded lessons anytime.</p>
+            <button class="btn"
+            onclick="showPage('recordings')">Explore</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">📝</div>
+            <h3>Online Tests</h3>
+            <p>Practice and check your knowledge.</p>
+            <button class="btn"
+            onclick="showPage('tests')">Explore</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LIVE CLASSES -->
+
+<section id="live" class="hidden">
+
+    <h2 class="section-title">🔴 Available Live Classes</h2>
+
+    <div class="grid" id="liveList"></div>
+
+</section>
+
+
+<!-- RECORDINGS -->
+
+<section id="recordings" class="hidden">
+
+    <h2 class="section-title">🎥 Video Recordings</h2>
+
+    <div class="grid" id="recordingList"></div>
+
+</section>
+
+
+<!-- TESTS -->
+
+<section id="tests" class="hidden">
+
+    <h2 class="section-title">📝 Available Tests</h2>
+
+    <div class="grid" id="testList"></div>
+
+    <div id="quiz" class="card hidden">
+
+        <h2 id="quizTitle">Test</h2>
+
+        <div id="questions"></div>
+
+        <button class="btn" onclick="submitTest()">
+            Submit Test
+        </button>
+
+        <h3 id="result"></h3>
+
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+    © 2026 EduLearn | Learn Today, Lead Tomorrow 🚀
+</footer>
+
+
+<script>
+
+// NAVIGATION
+
+function showPage(page,button) {
+
+    document.querySelectorAll("section").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    document.getElementById(page).classList.remove("hidden");
+
+    document.querySelectorAll("nav button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if(button) {
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll("nav button").forEach(btn => {
+            if(btn.textContent.toLowerCase().includes(page)) {
+                btn.classList.add("active");
+            }
+        });
+    }
+}
+
+
+// LIVE CLASSES DATA
+
+const liveClasses = [
+
+    {
+        title: "Mathematics - Trigonometry",
+        teacher: "Teacher: Rahul Sir",
+        time: "6:00 PM",
+        status: "LIVE NOW",
+        link: "https://www.youtube.com/"
+    },
+
+    {
+        title: "Science - Electricity",
+        teacher: "Teacher: Amit Sir",
+        time: "7:00 PM",
+        status: "UPCOMING",
+        link: "https://www.youtube.com/"
+    }
+
+];
+
+const liveList = document.getElementById("liveList");
+
+liveClasses.forEach(item => {
+
+    liveList.innerHTML += `
+
+        <div class="card">
+
+            <div class="icon">📡</div>
+
+            <h3>${item.title}</h3>
+
+            <p>${item.teacher}</p>
+
+            <p>${item.time}</p>
+
+            <p class="live">${item.status}</p>
+
+            <a class="btn" href="${item.link}"
+            target="_blank">Join Class</a>
+
+        </div>
+
+    `;
+
+});
+
+
+// RECORDINGS DATA
+
+const recordings = [
+
+    {
+        title: "Introduction to Trigonometry",
+        teacher: "Mathematics",
+        link: "https://www.youtube.com/embed/VIDEO_ID"
+    },
+
+    {
+        title: "Light - Reflection and Refraction",
+        teacher: "Science",
+        link: "https://www.youtube.com/embed/VIDEO_ID"
+    },
+
+    {
+        title: "Nationalism in India",
+        teacher: "Social Science",
+        link: "https://www.youtube.com/embed/VIDEO_ID"
+    }
+
+];
+
+const recordingList =
+document.getElementById("recordingList");
+
+recordings.forEach(item => {
+
+    recordingList.innerHTML += `
+
+        <div class="card">
+
+            <div class="icon">🎥</div>
+
+            <h3>${item.title}</h3>
+
+            <p>${item.teacher}</p>
+
+            <a class="btn" href="${item.link}"
+            target="_blank">▶ Watch Video</a>
+
+        </div>
+
+    `;
+
+});
+
+
+// TEST DATA
+
+const tests = [
+
+    {
+        title: "Mathematics Test",
+        questions: [
+            {
+                q: "What is sin 30°?",
+                options: ["1", "1/2", "0", "√3"],
+                answer: 1
+            },
+            {
+                q: "What is cos 60°?",
+                options: ["1/2", "1", "0", "√3"],
+                answer: 0
+            }
+        ]
+    },
+
+    {
+        title: "Science Test",
+        questions: [
+            {
+                q: "Which gas is needed for respiration?",
+                options: ["Nitrogen", "Oxygen", "Hydrogen", "Helium"],
+                answer: 1
+            }
+        ]
+    }
+
+];
+
+const testList = document.getElementById("testList");
+
+tests.forEach((test,index) => {
+
+    testList.innerHTML += `
+
+        <div class="card">
+
+            <div class="icon">📝</div>
+
+            <h3>${test.title}</h3>
+
+            <p>${test.questions.length} Questions</p>
+
+            <button class="btn"
+            onclick="startTest(${index})">
+                Start Test
+            </button>
+
+        </div>
+
+    `;
+
+});
+
+
+// START TEST
+
+let currentTest = null;
+
+function startTest(index) {
+
+    currentTest = tests[index];
+
+    document.getElementById("quiz").classList.remove("hidden");
+
+    document.getElementById("quizTitle").textContent =
+    currentTest.title;
+
+    document.getElementById("result").textContent = "";
+
+    let html = "";
+
+    currentTest.questions.forEach((q,i) => {
+
+        html += `
+
+            <div class="question">
+
+                <h3>${i+1}. ${q.q}</h3>
+
+                ${q.options.map((option,j) => `
+
+                    <label>
+                        <input type="radio"
+                        name="q${i}" value="${j}">
+                        ${option}
+                    </label>
+
+                `).join("")}
+
+            </div>
+
+        `;
+
+    });
+
+    document.getElementById("questions").innerHTML = html;
+
+}
+
+
+// SUBMIT TEST
+
+function submitTest() {
+
+    let score = 0;
+
+    currentTest.questions.forEach((q,i) => {
+
+        let selected =
+        document.querySelector(`input[name="q${i}"]:checked`);
+
+        if(selected && Number(selected.value) === q.answer) {
+            score++;
+        }
+
+    });
+
+    document.getElementById("result").textContent =
+    "Your Score: " + score + "/" +
+    currentTest.questions.length;
+
+}
+
+</script>
+
+</body>
+</html>
