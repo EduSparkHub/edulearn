@@ -168,17 +168,166 @@ ctx.fillText('KSRTC',512,128);
 const labelTexture=new THREE.CanvasTexture(labelCanvas);
 const label=new THREE.Mesh(new THREE.PlaneGeometry(1.75,.27),new THREE.MeshBasicMaterial({map:labelTexture}));
 label.position.set(0,2.92,-4.68);bus.add(label);
+// A few roadside trees for visual depth
+  // =================================
+// BIG 3D CITY MAP
+// =================================
 
-// Ground, road and lane markings
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(300,300),mat(0x57944a,1));
-ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
-const road=new THREE.Mesh(new THREE.PlaneGeometry(16,300),mat(0x34383d,1));
-road.rotation.x=-Math.PI/2;road.position.y=-.105;road.receiveShadow=true;scene.add(road);
-for(let z=-145;z<155;z+=8){
- box(scene,0,-.085,z,.16,.025,3.8,mat(0xffffff));
+// Ground
+const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(300, 300),
+    mat(0x57944a, 1)
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.12;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// Road function
+function createRoad(x, z, width, length) {
+    const road = new THREE.Mesh(
+        new THREE.PlaneGeometry(width, length),
+        mat(0x34383d, 1)
+    );
+
+    road.rotation.x = -Math.PI / 2;
+    road.position.set(x, -0.105, z);
+    road.receiveShadow = true;
+    scene.add(road);
 }
-for(const x of [-8,8]){
- box(scene,x,-.09,0,.12,.025,300,mat(0xe6e6e6));
+
+// Main road
+createRoad(0, 0, 16, 300);
+
+// City roads
+for (let i = -2; i <= 2; i++) {
+    if (i !== 0) {
+        createRoad(i * 40, 0, 11, 300);
+    }
+
+    createRoad(0, i * 40, 300, 11);
+}
+
+// Road markings
+function roadLine(x, z, w, d) {
+    box(
+        scene, x, -0.075, z,
+        w, 0.025, d,
+        mat(0xffffff)
+    );
+}
+
+for (let z = -145; z < 150; z += 8) {
+    roadLine(0, z, 0.18, 3.8);
+}
+
+// House function
+function createHouse(x, z, color) {
+
+    const height = 5 + Math.random() * 3;
+
+    box(
+        scene, x, height / 2 - 0.12, z,
+        10, height, 11, mat(color)
+    );
+
+    // Roof
+    const roof = new THREE.Mesh(
+        new THREE.ConeGeometry(8, 2.5, 4),
+        mat(0x8c3025)
+    );
+
+    roof.position.set(x, height + 1.1, z);
+    roof.rotation.y = Math.PI / 4;
+    scene.add(roof);
+
+    // Windows
+    for (let i = -1; i <= 1; i++) {
+        box(
+            scene, x + i * 2.8, 2.5, z - 5.55,
+            1.4, 1.3, 0.08, mat(0x75c9e8)
+        );
+    }
+
+    // Door
+    box(
+        scene, x, 1.1, z - 5.6,
+        1.5, 2.2, 0.12, mat(0x59331f)
+    );
+}
+
+// Park function
+function createPark(x, z) {
+
+    const grass = new THREE.Mesh(
+        new THREE.PlaneGeometry(23, 23),
+        mat(0x278b3d, 1)
+    );
+
+    grass.rotation.x = -Math.PI / 2;
+    grass.position.set(x, -0.06, z);
+    scene.add(grass);
+
+    // Walking path
+    box(
+        scene, x, 0.01, z,
+        2, 0.12, 20, mat(0xd6c39a)
+    );
+
+    // Trees
+    for (let i = 0; i < 5; i++) {
+        tree(
+            x + (i % 2 === 0 ? -7 : 7),
+            z - 8 + i * 4
+        );
+    }
+
+    // Benches
+    for (let i = -1; i <= 1; i++) {
+        box(
+            scene, x + 4, 0.55, z + i * 5,
+            2, 0.15, 0.8, mat(0x75451f)
+        );
+    }
+}
+
+// City building colours
+const colors = [
+    0xffd28a,
+    0xf4eeee,
+    0xb8d8f0,
+    0xf2b6a0,
+    0xd5c4ef,
+    0xf5e6a8
+];
+
+// Create city blocks
+for (let ix = -2; ix <= 1; ix++) {
+
+    for (let iz = -2; iz <= 1; iz++) {
+
+        const x = ix * 40 + 20;
+        const z = iz * 40 + 20;
+
+        if ((ix + iz) % 4 === 0) {
+
+            createPark(x, z);
+
+        } else {
+
+            createHouse(
+                x - 7,
+                z,
+                colors[Math.floor(Math.random() * colors.length)]
+            );
+
+            createHouse(
+                x + 7,
+                z,
+                colors[Math.floor(Math.random() * colors.length)]
+            );
+        }
+    }
 }
 
 // A few roadside trees for visual depth
