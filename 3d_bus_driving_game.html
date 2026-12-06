@@ -329,6 +329,73 @@ for (let ix = -2; ix <= 1; ix++) {
         }
     }
 }
+  // ===============================
+// 3D HOUSES AND CITY BUILDINGS
+// ===============================
+
+function createHouse(x, z) {
+
+    const house = new THREE.Group();
+
+    // House walls
+    const walls = new THREE.Mesh(
+        new THREE.BoxGeometry(7, 5, 7),
+        new THREE.MeshStandardMaterial({color: 0xffd39b})
+    );
+
+    walls.position.y = 2.5;
+    walls.castShadow = true;
+    house.add(walls);
+
+    // Roof
+    const roof = new THREE.Mesh(
+        new THREE.ConeGeometry(5.5, 3.5, 4),
+        new THREE.MeshStandardMaterial({color: 0xb83227})
+    );
+
+    roof.position.y = 6.75;
+    roof.rotation.y = Math.PI / 4;
+    roof.castShadow = true;
+    house.add(roof);
+
+    // Door
+    const door = new THREE.Mesh(
+        new THREE.BoxGeometry(1.5, 3, 0.15),
+        new THREE.MeshStandardMaterial({color: 0x654321})
+    );
+
+    door.position.set(0, 1.5, 3.58);
+    house.add(door);
+
+    // Windows
+    const windowMaterial = new THREE.MeshStandardMaterial({
+        color: 0x55ccff
+    });
+
+    for (let w of [-2, 2]) {
+        const window = new THREE.Mesh(
+            new THREE.BoxGeometry(1.5, 1.5, 0.15),
+            windowMaterial
+        );
+
+        window.position.set(w, 3, 3.58);
+        house.add(window);
+    }
+
+    // Position house beside road
+    house.position.set(x, 0, z);
+
+    // Face the road
+    house.rotation.y = x > 0 ? -Math.PI / 2 : Math.PI / 2;
+
+    scene.add(house);
+}
+
+// Create houses on both sides
+for (let z = -70; z <= 100; z += 25) {
+    createHouse(-20, z);
+    createHouse(20, z);
+}
 
 // A few roadside trees for visual depth
 function tree(x,z){
